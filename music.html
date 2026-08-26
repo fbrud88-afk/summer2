@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>배경음악 재생</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  /* 중앙 스피커 버튼 */
+  #music-control {
+    width: 28px;
+    height: 28px;
+    cursor: pointer;
+    transition: transform 0.2s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  #music-control:hover {
+    transform: scale(1.3);
+  }
+
+  svg {
+    width: 100%;
+    height: 100%;
+    fill: #333;
+  }
+</style>
+</head>
+<body>
+
+<!-- 중앙 스피커 아이콘 (SVG) -->
+<div id="music-control">
+  <svg viewBox="0 0 24 24">
+    <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.06c1.48-.74 2.5-2.26 2.5-4.03z"/>
+  </svg>
+</div>
+
+<!-- 배경음악 자동재생 + 반복 -->
+<audio id="bg-music" src="여름 안에서.mp3" autoplay loop></audio>
+
+<script>
+  const audio = document.getElementById('bg-music');
+  const control = document.getElementById('music-control');
+
+  // 모바일/브라우저 자동 재생 정책 대비
+  document.addEventListener('click', () => {
+    if(audio.paused) {
+      audio.play().catch(e => console.log('자동 재생 제한:', e));
+    }
+  }, {once:true});
+
+  // 초기 음소거 상태
+  audio.muted = false;
+
+  // 버튼 클릭 시 음소거 토글
+  control.addEventListener('click', () => {
+    audio.muted = !audio.muted;
+    // SVG 색상 변경
+    control.querySelector('svg').style.fill = audio.muted ? '#bbb' : '#333';
+  });
+</script>
+
+</body>
+</html>
